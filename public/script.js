@@ -1,11 +1,72 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     const url = 'https://api.quizforbiz.ru';
-    const buttonQuiz = document.querySelector('#buttonQuiz');
-    const quiz = document.querySelector('#Quiz');
+    const buttonQuiz = document.querySelector('#qw-buttonQuiz');
+    const quiz = document.querySelector('#qw-Quiz');
     let currentCanvas = 1;
     let currentIndex = 0;
-    let data = {};       
+    // let data = {
+    //     title: "Заголовок страницы",
+    //     isvideo1: false,
+    //     isvideo2: false,
+    //     theme: {
+    //         background_color: "#425766",
+    //         text_color: "#FFFFFF",
+    //         button_color: "#105EFE",
+    //         button_text_color: "#FFFFFF",
+    //         font: "Inter",
+    //         button_style: "style1",
+    //         theme: "dark",
+    //         isLogo: false
+    //     },
+    //     canvas1: {
+    //         title: "Вв345678едите заголовок формы",
+    //         subtitle: "Дополнительный текст-описание",
+    //         img: null,
+    //         logo: null,
+    //         name: "ООО «Название компании»",
+    //         description: "Название или слоган компании",
+    //         tel: "+7 (900) 000-00-00",
+    //         button: "Начать",
+    //         video: null,
+    //         mobile: null,
+    //         mobile_video: null,
+    //         aling: "canvas",
+    //         is_active: true
+    //     },
+    //     canvas2: [
+    //         {
+    //             name: "Answers",
+    //             question: "Впишите заголовок 1111вопроса",
+    //             answers: [
+    //                 "Добавьте о1твет",
+    //                 "Добавьте о2твет",
+    //                 "Добавьте о33твет"
+    //             ]
+    //         },
+    //         {
+    //             name: "Answers",
+    //             question: "Впишите заг222оловок вопроса",
+    //             answers: [
+    //                 "Добавьте от212вет",
+    //                 "Добавьте222 ответ",
+    //                 "Добавь232те ответ",
+    //                 "Добавьте ответ"
+    //             ]
+    //         }
+    //     ],
+    //     canvas3: {
+    //         title: "Введите заголовок формы",
+    //         subtitle: "Дополнительный текст-описание",
+    //         img: null,
+    //         name: "Иван",
+    //         email: "Mail@example.com",
+    //         phone: "+7 (900) 000-00-00",
+    //         video: null,
+    //         aling: "canvas"
+    //     }
+    // };       
+    let data = {};
     const isMobile = window.innerWidth < 576;
     const userData = {
         date: '',
@@ -67,34 +128,34 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const renderAnswers = () => {
-        const canvas = document.querySelector('#canvas');
+        const canvas = document.querySelector('#qw-canvas');
         const questionData = data.canvas2[currentIndex];
         const totalQuestions = data.canvas2.length; 
         const progressPercentage = ((currentIndex) / totalQuestions) * 100; 
         STATUS(currentIndex+1);
         if (isMobile) {
             canvas.innerHTML = `
-                <div id='canvas2Mob'>
+                <div id='qw-canvas2Mob'>
                     <div id='answers_for_quiz'></div>
                     <div class='progress'>
                         <p>Готово: <span>${Math.round(progressPercentage)}%</span></p>
                         <div class='prog'><div style='width: ${Math.round(progressPercentage)}%'></div></div>
-                        <a href='http://quizforbiz.ru'>Создано в <span>QZ.pro</span></a>
-                        <button id='backButton' style='display: ${currentIndex === 0 ? 'none' : 'block'}'><img src='data:image/svg+xml;base64,${imgs.back}' alt='#' /></button>
-                        <button id='nextButton'>Далее <img src='data:image/svg+xml;base64,${imgs.next}' alt='#' /></button>
+                        ${data.theme.isLogo ? `<a href='http://quizforbiz.ru'>Создано в <span>QZ.pro</span></a>` : ''}
+                        <button id='qw-backButton' style='display: ${currentIndex === 0 ? 'none' : 'block'}'><img src='data:image/svg+xml;base64,${imgs.back}' alt='#' /></button>
+                        <button id='qw-nextButton'>Далее <img src='data:image/svg+xml;base64,${imgs.next}' alt='#' /></button>
                     </div>
                 </div>
             `;
         } else {
             canvas.innerHTML = `
-                <div class='canvas2'>
+                <div class='qw-canvas2'>
                     <div id='answers_for_quiz'></div>
                     <div class='progress'>
                         <p>Готово: <span>${Math.round(progressPercentage)}%</span></p>
                         <div class='prog'><div style='width: ${Math.round(progressPercentage)}%'></div></div>
-                        <a href='http://quizforbiz.ru'>Создано в <span>QZ.pro</span></a>
-                        <button id='backButton' style='display: ${currentIndex === 0 ? 'none' : 'block'}'><img src='data:image/svg+xml;base64,${imgs.back}' alt='#' /></button>
-                        <button id='nextButton'>Далее <img src='data:image/svg+xml;base64,${imgs.next}' alt='#' /></button>
+                        ${data.theme.isLogo ? `<a href='http://quizforbiz.ru'>Создано в <span>QZ.pro</span></a>` : ''}
+                        <button id='qw-backButton' style='display: ${currentIndex === 0 ? 'none' : 'block'}'><img src='data:image/svg+xml;base64,${imgs.back}' alt='#' /></button>
+                        <button id='qw-nextButton'>Далее <img src='data:image/svg+xml;base64,${imgs.next}' alt='#' /></button>
                     </div>
                 </div>
             `;                    
@@ -112,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 const isActive = userData.details.answers[currentIndex]?.answer.includes(answer) ? 'active' : '';
                                 return `
                                     <div class='item'>
-                                        <button data-index='${index}' class='answerButton ${isActive}'></button>
+                                        <button data-index='${index}' class='qw-answerButton ${isActive}'></button>
                                         <p>${answer}</p>
                                     </div>
                                 `;
@@ -188,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     const isActive = userData.details.answers[currentIndex]?.answer.includes(answer) ? 'active' : '';
                                     return `
                                     <div class='item'>
-                                        <button data-index='${index}' class='answerButton ${isActive}'></button>
+                                        <button data-index='${index}' class='qw-answerButton ${isActive}'></button>
                                         <p>${answer}</p>
                                     </div>
                                 `}).join('')}
@@ -209,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                         <div class='item'>
                                             <div class='img' style='background: url(${questionData.imgs[index]});'></div>
                                             <div class='btns'>
-                                                <button data-index='${index}' class='answerButton ${isActive}'></button>
+                                                <button data-index='${index}' class='qw-answerButton ${isActive}'></button>
                                                 <p>${answer}</p>
                                             </div>
                                         </div>
@@ -223,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 default:
                     break;
             };
-            const answerButtons = document.querySelectorAll('.answerButton');
+            const answerButtons = document.querySelectorAll('.qw-answerButton');
             answerButtons.forEach(button => {
                 button.addEventListener('click', () => {
                     const index = button.getAttribute('data-index');
@@ -232,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
         renderQuiz();
-        document.getElementById('nextButton').addEventListener('click', () => {
+        document.getElementById('qw-nextButton').addEventListener('click', () => {
             if (userData.details.answers[currentIndex].answer.length > 0) {
                 if (currentIndex < data.canvas2.length - 1) {
                     currentIndex++;
@@ -244,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
         });
-        document.getElementById('backButton').addEventListener('click', () => {
+        document.getElementById('qw-backButton').addEventListener('click', () => {
             if (currentIndex > 0) {
                 currentIndex--;
                 renderAnswers(); 
@@ -258,11 +319,11 @@ document.addEventListener('DOMContentLoaded', () => {
         quiz.innerHTML = `
             <div>
                 <img src='data:image/svg+xml;base64,${close}' alt='#' id='CloseQuiz'>
-                <div id='canvas' class='${data.theme.button_style}' style="font-family: ${font}"></div>
+                <div id='qw-canvas' class='qw-${data.theme.button_style}' style="font-family: ${font}"></div>
             </div>
         `;            
         const closeQuiz = document.querySelector('#CloseQuiz');
-        const canvas = document.querySelector('#canvas');
+        const canvas = document.querySelector('#qw-canvas');
         const backgroundColor = data.theme.background_color;
         const textColor = data.theme.text_color;
         const buttonColor = data.theme.button_color;
@@ -270,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         buttonQuiz.addEventListener('click', () => {
             quiz.style.display = 'block'; 
-            quiz.classList.add(data.theme.theme + '-theme');
+            quiz.classList.add('qw-' + data.theme.theme + '-theme');
             STATUS(12);
         });
 
@@ -289,11 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
             canvas.innerHTML = ``;
             const logoStyle = data.canvas1.logo ? `background: url(${data.canvas1.logo});` : 'background-color: rgba(66, 87, 102, 0.52);';
             const alignClass = data.canvas1.aling;
-            const canvasClass = alignClass === 'canvas-center' ? 'canvas-center' : 'canvas1 ' + alignClass;
+            const canvasClass = alignClass === 'qw-canvas-center' ? 'qw-canvas-center' : 'qw-canvas1 ' + alignClass;
             if (data.theme.theme === 'user') {
                 if (isMobile) {
                     canvas.innerHTML = `
-                        <div id='canvas1Mob' style='background-color: ${backgroundColor};'>
+                        <div id='qw-canvas1Mob' style='background-color: ${backgroundColor};'>
                             ${data.canvas1.mobileVideo ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas1.mobileVideo}' type='video/mp4' />
@@ -308,9 +369,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <button style='background-color: ${buttonColor}; color: ${buttonTextColor};' id='changeCanvas'>
                                     ${data.canvas1.button}
                                 </button>
-                                <a href='http://quizforbiz.ru' style='color: ${textColor}; text-decoration-color: ${buttonColor};'>
-                                    Создано в <span style='color: ${buttonColor};'>QZ.pro</span>
-                                </a>
+                                ${data.theme.isLogo ? `<a href='http://quizforbiz.ru' style='color: ${textColor}; text-decoration-color: ${buttonColor};'>Создано в <span style='color: ${buttonColor};'>QZ.pro</span></a>` : ''}
+                                
                                 <p style='color: ${textColor};'>${data.canvas1.tel}</p>
                                 <p style='color: ${textColor};'>${data.canvas1.name}</p>
                             </div>
@@ -337,9 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <button style='background-color: ${buttonColor}; color: ${buttonTextColor};' id='changeCanvas'>
                                     ${data.canvas1.button}
                                 </button>
-                                <a href='http://quizforbiz.ru' style='color: ${textColor}; text-decoration-color: ${buttonColor};'>
-                                    Создано в <span style='color: ${buttonColor};'>QZ.pro</span>
-                                </a>
+                                ${data.theme.isLogo ? `<a href='http://quizforbiz.ru' style='color: ${textColor}; text-decoration-color: ${buttonColor};'>Создано в <span style='color: ${buttonColor};'>QZ.pro</span></a>` : ''}
                                 <p style='color: ${textColor};'>${data.canvas1.tel}</p>
                                 <p style='color: ${textColor};'>${data.canvas1.name}</p>
                             </div>
@@ -350,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 if (isMobile) {
                     canvas.innerHTML = `
-                        <div id='canvas1Mob'>
+                        <div id='qw-canvas1Mob'>
                             ${data.canvas1.mobileVideo ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas1.mobileVideo}' type='video/mp4' />
@@ -365,9 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <button id='changeCanvas'>
                                     ${data.canvas1.button}
                                 </button>
-                                <a href='http://quizforbiz.ru'>
-                                    Создано в <span style='color: ${buttonColor};'>QZ.pro</span>
-                                </a>
+                                ${data.theme.isLogo ? `<a href='http://quizforbiz.ru'>Создано в <span style='color: ${buttonColor};'>QZ.pro</span></a>` : ''}
                                 <p>${data.canvas1.tel}</p>
                                 <p>${data.canvas1.name}</p>
                             </div>
@@ -394,9 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <button id='changeCanvas'>
                                     ${data.canvas1.button}
                                 </button>
-                                <a href='http://quizforbiz.ru'>
-                                    Создано в <span>QZ.pro</span>
-                                </a>
+                                ${data.theme.isLogo ? `<a href='http://quizforbiz.ru'>Создано в <span style='color: ${buttonColor};'>QZ.pro</span></a>` : ''}
                                 <p>${data.canvas1.tel}</p>
                                 <p>${data.canvas1.name}</p>
                             </div>
@@ -430,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data.theme.theme === 'user') {
                 if (isMobile) {
                     canvas.innerHTML = `
-                        <div id='canvas3Mob' style='background-color: ${backgroundColor}; '>
+                        <div id='qw-canvas3Mob' style='background-color: ${backgroundColor}; '>
                             ${data.canvas3.video ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas3.video}' type='video/mp4' />
@@ -472,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `; 
                 } else {
                     canvas.innerHTML = `
-                        <div class='canvas3 ${data.canvas3.aling}' style='background-color: ${backgroundColor}; '>
+                        <div class='qw-canvas3 ${data.canvas3.aling}' style='background-color: ${backgroundColor}; '>
                             ${data.canvas3.video ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas3.video}' type='video/mp4' />
@@ -517,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 if (isMobile) {
                     canvas.innerHTML = `
-                        <div id='canvas3Mob'>
+                        <div id='qw-canvas3Mob'>
                             ${data.canvas3.video ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas3.video}' type='video/mp4' />
@@ -559,7 +613,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
                 } else {
                     canvas.innerHTML = `
-                        <div class='canvas3 ${data.canvas3.aling}'>
+                        <div class='qw-canvas3 ${data.canvas3.aling}'>
                             ${data.canvas3.video ? `
                                 <video loop autoPlay muted class='img'>
                                     <source src='${data.canvas3.video}' type='video/mp4' />
@@ -661,6 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             if (!response.ok) {
                 console.error('Fetch failed with status:', response.status); 
+                renderCanvas();  
                 return;
             }
             const datas = await response.json();
@@ -668,6 +723,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderCanvas();    
 
         } catch (error) {       
+            renderCanvas();  
             console.error('Error occurred:', error); 
         }
     };   
