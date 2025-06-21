@@ -57,6 +57,13 @@
             color: #6a8496 !important;
         }                          
     }
+    >.canvas3, #canvas3Mob {
+        >.right {
+            >:nth-last-child(1) {
+                color: #000 !important;
+            }
+        }
+    }
 }
 .dark-theme {
     >div {
@@ -88,6 +95,13 @@
         }              
 
     }
+    >.canvas3, #canvas3Mob {
+        >.right {
+            >:nth-last-child(1) {
+                color: #fff !important;
+            }
+        }
+    }
 }
 .quiz-theme {
     >div {
@@ -113,6 +127,23 @@
         input::placeholder {
             color: #fff !important;
         }        
+    }
+    >.canvas2, >#canvas2Mob {
+        >.progress {
+            >:nth-last-child(2) {
+                border-color: #fff !important;
+            }
+            p {
+                span {
+                    color: #ff6210 !important;
+                }
+            }
+            >.prog {
+                >div {
+                    background: #ff6210 !important;
+                }
+            }
+        }
     }
 }
 .style1 {

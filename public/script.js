@@ -3,69 +3,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const url = 'https://api.quizforbiz.ru';
     const buttonQuiz = document.querySelector('#qw-buttonQuiz');
     const quiz = document.querySelector('#qw-Quiz');
+    const shadowRoot = quiz.attachShadow({ mode: 'open' });
+    shadowRoot.innerHTML = `
+        <style>
+            @import url("https://lkcdn.quizforbiz.ru/style.css");
+        </style>
+    `;
     let currentCanvas = 1;
-    let currentIndex = 0;
-    // let data = {
-    //     title: "Заголовок страницы",
-    //     isvideo1: false,
-    //     isvideo2: false,
-    //     theme: {
-    //         background_color: "#425766",
-    //         text_color: "#FFFFFF",
-    //         button_color: "#105EFE",
-    //         button_text_color: "#FFFFFF",
-    //         font: "Inter",
-    //         button_style: "style1",
-    //         theme: "dark",
-    //         isLogo: false
-    //     },
-    //     canvas1: {
-    //         title: "Вв345678едите заголовок формы",
-    //         subtitle: "Дополнительный текст-описание",
-    //         img: null,
-    //         logo: null,
-    //         name: "ООО «Название компании»",
-    //         description: "Название или слоган компании",
-    //         tel: "+7 (900) 000-00-00",
-    //         button: "Начать",
-    //         video: null,
-    //         mobile: null,
-    //         mobile_video: null,
-    //         aling: "canvas",
-    //         is_active: true
-    //     },
-    //     canvas2: [
-    //         {
-    //             name: "Answers",
-    //             question: "Впишите заголовок 1111вопроса",
-    //             answers: [
-    //                 "Добавьте о1твет",
-    //                 "Добавьте о2твет",
-    //                 "Добавьте о33твет"
-    //             ]
-    //         },
-    //         {
-    //             name: "Answers",
-    //             question: "Впишите заг222оловок вопроса",
-    //             answers: [
-    //                 "Добавьте от212вет",
-    //                 "Добавьте222 ответ",
-    //                 "Добавь232те ответ",
-    //                 "Добавьте ответ"
-    //             ]
-    //         }
-    //     ],
-    //     canvas3: {
-    //         title: "Введите заголовок формы",
-    //         subtitle: "Дополнительный текст-описание",
-    //         img: null,
-    //         name: "Иван",
-    //         email: "Mail@example.com",
-    //         phone: "+7 (900) 000-00-00",
-    //         video: null,
-    //         aling: "canvas"
-    //     }
-    // };       
+    let currentIndex = 0;      
     let data = {};
     const isMobile = window.innerWidth < 576;
     const userData = {
